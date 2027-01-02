@@ -20,7 +20,6 @@ module UART #(parameter DATA_SIZE = 8, STOP_BITS = 1, PARITY_BIT = 0, PARITY_TYP
 
     always_comb begin 
         
-
         //set value for packet:
         case (parity_bit_enum)
             EVEN: begin
@@ -39,6 +38,7 @@ module UART #(parameter DATA_SIZE = 8, STOP_BITS = 1, PARITY_BIT = 0, PARITY_TYP
     always_ff @( posedge FPGA_clk ) begin 
         
         //set the baud rate. This is for 9600 baud
+        //the BAUD clock switches every (5208/2) clock cycles, where 5208 is the prescalar value 
         if (count >= 13'd2604) begin
             BAUD_clk <= ~BAUD_clk;
             count <= '0;

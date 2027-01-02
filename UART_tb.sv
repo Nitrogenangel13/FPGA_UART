@@ -19,8 +19,9 @@ initial begin
     send_button = 1'b1;
 
     #30ns switches = 8'b01010110;
-    #20ns send_button = 1'b0;
-    #60ns send_button = 1'b1;
+    #200000ns send_button = 1'b0;
+    #200000ns send_button = 1'b1;
+    
 end
 
 endmodule
